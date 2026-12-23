@@ -1,0 +1,41 @@
+services:
+  super_chill_ski_club_postgres:
+    container_name: super_chill_ski_club_postgres
+    build:
+      context: ./
+      dockerfile: ./postgres/Dockerfile
+    env_file:
+      - ./secrets/secret.env
+    network_mode: "host"
+    ports:
+      - "5432:5432"
+
+  super_chill_ski_club_minio:
+    container_name: super_chill_ski_club_minio
+    build:
+      context: ./
+      dockerfile: ./minio/Dockerfile
+    network_mode: "host"
+    env_file:
+      - ./secrets/secret.env
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+  # super_chill_ski_club:
+  #   container_name: super_chill_ski_club
+  #   build:
+  #     context: ./
+  #     dockerfile: ./Dockerfile
+  #   depends_on:
+  #     - super_chill_ski_club_postgres
+  #     - super_chill_ski_club_minio
+    
+
+# volumes:
+#   super_chill_ski_club_minio_data:
+#   super_chill_ski_club_postgres_data:
+
+# networks:
+#   reverse_proxy_network:
+#     external: true
